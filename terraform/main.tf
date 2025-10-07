@@ -85,3 +85,12 @@ module "monitoring" {
   location            = local.location
   tags                = local.tags
 }
+module "alerts" {
+  source = "./modules/alerts"
+
+  resource_group_name       = module.resource_group.resource_group
+  app_gateway_resource_id   = module.app_gateway.id
+  container_app_ids         = [module.container_app.frontend_id, module.container_app.backend_id]
+  sql_server_resource_id    = module.sql.sql_server_id
+  action_group_id           = azurerm_monitor_action_group.main.id
+}
