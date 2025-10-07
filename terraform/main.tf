@@ -52,3 +52,27 @@ module "container_app" {
     DB_DRIVER   = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
   }
 }
+resource "azurerm_public_ip" "agw_ip" {
+  name                = "agw-pip"
+  resource_group_name = module.resource_group.resource_group
+  location            = local.location
+  allocation_method   = "Static"
+  sku                 = "Standard"
+  tags                = local.tags
+}
+
+output "appgw_public_ip" {
+  value = azurerm_public_ip.agw_ip.ip_address
+}
+
+module "app_gateway" {
+  source              = "./modules/azurerm_gateway"
+  name_prefix         = "burger-app"
+  resource_group_name = module.resource_group.resource_group
+  location            = local.location
+  tags                = local.tags
+  agw_subnet_id       = module.subnets["agw_subnet"].id
+  frontend_fqdn       = module.container_app.frontend_fqdn
+  backend_fqdn        = module.container_app.backend_fqdn
+  public_ip_id        = azurerm_public_ip.agw_ip.id
+}
