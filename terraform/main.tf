@@ -76,3 +76,12 @@ module "app_gateway" {
   backend_fqdn        = module.container_app.backend_fqdn
   public_ip_id        = azurerm_public_ip.agw_ip.id
 }
+
+
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  resource_group_name = module.resource_group.resource_group
+  location            = local.location
+  tags                = local.tags
+}

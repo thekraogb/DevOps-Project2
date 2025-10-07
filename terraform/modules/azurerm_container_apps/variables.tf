@@ -39,3 +39,14 @@ variable "backend_env_vars" {
   type        = map(string)
   default     = {}
 }
+
+
+variable "frontend_ai_key" {
+  type = string
+  default = ""
+}
+
+variable "backend_ai_key" {
+  type = string
+  default = ""
+}
