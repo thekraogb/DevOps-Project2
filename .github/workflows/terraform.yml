@@ -1,12 +1,10 @@
 name: Terraform CI/CD
 
 on:
-  workflow_dispatch:
-    inputs:
-      branch:
-        description: "Branch to run"
-        required: true
-        default: tf-workflow
+  push:
+    branches:
+      - tf-workflow # Run only when pushing to this branch
+
 jobs:
   terraform:
     env:
