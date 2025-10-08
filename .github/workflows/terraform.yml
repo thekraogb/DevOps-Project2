@@ -1,5 +1,5 @@
 name: Terraform CI/CD
-# after fix backend storage account
+# after fix secrets
 on:
   push:
     branches:
