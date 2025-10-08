@@ -9,15 +9,13 @@ terraform {
 
 provider "azurerm" {
   features {}
-    subscription_id = "80646857-9142-494b-90c5-32fea6acbc41"
+  subscription_id = var.subscription_id
 }
 
-variable "location" {
-  default = "UAE North"
-}
-
-variable "prefix" {
-  default = "group2"
+resource "random_string" "suffix" {
+  length  = 6
+  upper   = false
+  special = false
 }
 
 resource "azurerm_resource_group" "rg" {
@@ -39,19 +37,3 @@ resource "azurerm_storage_container" "container" {
   storage_account_name  = azurerm_storage_account.sa.name
   container_access_type = "private"
 }
-
-resource "random_string" "suffix" {
-  length  = 6
-  upper   = false
-  special = false
-}
-
-output "backend_config" {
-  value = {
-    resource_group_name  = azurerm_resource_group.rg.name
-    storage_account_name = azurerm_storage_account.sa.name
-    container_name       = azurerm_storage_container.container.name
-    key                  = "infra/terraform.tfstate"
-  }
-}
-
