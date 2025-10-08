@@ -3,7 +3,7 @@ resource "azurerm_container_app_environment" "env" {
   location                       = var.location
   resource_group_name            = var.resource_group_name
   infrastructure_subnet_id       = var.infrastructure_subnet_id
-  internal_load_balancer_enabled = false
+  internal_load_balancer_enabled = true 
 }
 
 
@@ -31,7 +31,7 @@ resource "azurerm_container_app" "backend" {
   }
 
   ingress {
-    external_enabled = false 
+    external_enabled = true 
     target_port      = 8080
     transport        = "auto"
 
@@ -71,7 +71,7 @@ resource "azurerm_container_app" "frontend" {
   }
 
   ingress {
-    external_enabled = false
+    external_enabled = true 
     target_port      = 80
     transport        = "auto"
 

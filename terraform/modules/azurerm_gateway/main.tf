@@ -36,22 +36,26 @@ resource "azurerm_application_gateway" "agw" {
 
   probe {
     name                                   = "frontend-probe"
-    protocol                               = "Http"
+    protocol                               = "Https"
+    port = 443
     path                                   = "/"
+    host             = var.frontend_fqdn
     interval                               = 30
     timeout                                = 30
     unhealthy_threshold                    = 3
-    pick_host_name_from_backend_http_settings = true
+    pick_host_name_from_backend_http_settings = false
   }
 
   probe {
     name                                   = "backend-probe"
-    protocol                               = "Http"
+    protocol                               = "Https"
+    port = 443
     path                                   = "/api/health"
+    host             = var.backend_fqdn
     interval                               = 30
     timeout                                = 30
     unhealthy_threshold                    = 3
-    pick_host_name_from_backend_http_settings = true
+    pick_host_name_from_backend_http_settings = false
   }
 
   backend_address_pool {
@@ -67,10 +71,10 @@ resource "azurerm_application_gateway" "agw" {
   
   backend_http_settings {
     name                  = "frontend-http"
-    port                  = 80
-    protocol              = "Http"
+    port                  = 443
+    protocol              = "Https"
     cookie_based_affinity = "Disabled"
-    path = "/*"
+    path = "/"
     request_timeout       = 30
     host_name             = var.frontend_fqdn
     probe_name            = "frontend-probe"
@@ -79,10 +83,10 @@ resource "azurerm_application_gateway" "agw" {
  
   backend_http_settings {
     name                  = "backend-http"
-    port                  = 80
-    protocol              = "Http"
+    port                  = 443
+    protocol              = "Https"
     cookie_based_affinity = "Disabled"
-    path = "/api/*"
+    path = "/api/"
     request_timeout       = 30
     host_name             = var.backend_fqdn
     probe_name            = "backend-probe"
