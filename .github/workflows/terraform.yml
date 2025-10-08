@@ -1,5 +1,5 @@
 name: Terraform CI/CD
-# after fixing secrets 3
+# after fixing backend key value
 on:
   push:
     branches:
