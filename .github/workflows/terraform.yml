@@ -1,13 +1,16 @@
 name: Terraform CI/CD
-# after fixing secrets 3
+
+# Trigger only when pushing to tf-workflow branch
 on:
   push:
     branches:
-      - tf-workflow # Run only when pushing to this branch
+      - tf-workflow
 
 jobs:
   terraform:
+    name: Terraform Plan
     environment: dev
+    runs-on: ubuntu-latest
     env:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -16,18 +19,17 @@ jobs:
       TF_BACKEND_CONTAINER_NAME: ${{ secrets.TF_BACKEND_CONTAINER_NAME }}
       TF_BACKEND_KEY: terraform.tfstate
       TF_BACKEND_STORAGE_ACCOUNT: ${{ secrets.TF_BACKEND_STORAGE_ACCOUNT }}
-    environment: dev
-    name: Terraform
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.inputs.branch }}
+          ref: ${{ github.event.ref }}
+
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v2
         with:
-          terraform_version: 1.7.5
+          terraform_version: 1.7.6
+
       - name: Terraform Init
         working-directory: terraform/environments/dev
         run: |
@@ -36,15 +38,22 @@ jobs:
             -backend-config="container_name=$TF_BACKEND_CONTAINER_NAME" \
             -backend-config="key=$TF_BACKEND_KEY" \
             -backend-config="access_key=${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }}"
+
       - name: Terraform Plan
         working-directory: terraform/environments/dev
         run: terraform plan -out=tfplan
+
       - name: Upload Terraform Plan Artifact
         uses: actions/upload-artifact@v4
         with:
           name: terraform-plan
-          path: tfplan
+          path: terraform/environments/dev/tfplan
+
   terraform-apply:
+    name: Terraform Apply
+    environment: dev
+    needs: terraform
+    runs-on: ubuntu-latest
     env:
       ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
       ARM_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -53,21 +62,21 @@ jobs:
       TF_BACKEND_CONTAINER_NAME: ${{ secrets.TF_BACKEND_CONTAINER_NAME }}
       TF_BACKEND_KEY: terraform.tfstate
       TF_BACKEND_STORAGE_ACCOUNT: ${{ secrets.TF_BACKEND_STORAGE_ACCOUNT }}
-    name: Terraform Apply
-    needs: terraform
-    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v2
         with:
           terraform_version: 1.7.6
+
       - name: Download Terraform Plan Artifact
         uses: actions/download-artifact@v4
         with:
           name: terraform-plan
-          path: .
+          path: terraform/environments/dev
+
       - name: Terraform Apply
         working-directory: terraform/environments/dev
         run: terraform apply -auto-approve tfplan
