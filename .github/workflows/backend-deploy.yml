@@ -1,6 +1,9 @@
 name: Deploy backend to azure container
 
 on:
+  push:
+    paths:
+      - 'backend/**'
   workflow_dispatch:
 
 permissions:
