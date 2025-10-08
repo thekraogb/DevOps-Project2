@@ -1,5 +1,5 @@
 name: Terraform CI/CD
-# after fix secrets 1with
+# after deleting Terraformlockid
 on:
   push:
     branches:
