@@ -59,11 +59,20 @@ jobs:
       - name: Deploy to Azure Container Apps
         uses: azure/container-apps-deploy-action@v2
         with:
-          imageToDeploy: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
+          appSourcePath: ${{ github.workspace }}
+          # Uncomment if your Dockerfile isn't at repo root
+          # dockerfilePath: ./Dockerfile
+          # target: <multi-stage-target-name-if-any>
+
           registryUrl: docker.io
           registryUsername: ${{ secrets.DOCKERHUB_USERNAME }}
           registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
+
+          # Azure targets
           resourceGroup: rg-group2-test-t
           containerAppName: cont-test
-          # appSourcePath: ${{ github.workspace }}
+
+          # Image tag = commit SHA for traceability
+          imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
+
 
