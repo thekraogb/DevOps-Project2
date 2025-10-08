@@ -31,7 +31,7 @@ resource "azurerm_container_app" "backend" {
   }
 
   ingress {
-    external_enabled = true
+    external_enabled = false 
     target_port      = 8080
     transport        = "auto"
 
@@ -71,7 +71,7 @@ resource "azurerm_container_app" "frontend" {
   }
 
   ingress {
-    external_enabled = true
+    external_enabled = false
     target_port      = 80
     transport        = "auto"
 
