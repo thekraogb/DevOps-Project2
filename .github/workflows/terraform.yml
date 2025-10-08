@@ -28,6 +28,7 @@ jobs:
         with:
           terraform_version: 1.7.5
       - name: Terraform Init
+        working-directory: terraform/environments/dev
         run: |
           terraform init \
             -backend-config="storage_account_name=$TF_BACKEND_STORAGE_ACCOUNT" \
@@ -35,6 +36,7 @@ jobs:
             -backend-config="key=$TF_BACKEND_KEY" \
             -backend-config="access_key=${{ secrets.AZURE_STORAGE_ACCOUNT_KEY }}"
       - name: Terraform Plan
+        working-directory: terraform/environments/dev
         run: terraform plan -out=tfplan
       - name: Upload Terraform Plan Artifact
         uses: actions/upload-artifact@v4
@@ -66,4 +68,5 @@ jobs:
           name: terraform-plan
           path: .
       - name: Terraform Apply
+        working-directory: terraform/environments/dev
         run: terraform apply -auto-approve tfplan
