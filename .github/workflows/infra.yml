@@ -4,8 +4,7 @@ on:
   workflow_dispatch:   # allows manual trigger
   push:
     paths:
-      - 'infra/**'     # runs only when you change Terraform code
-
+      - 'terraform/**'     # runs only when you change Terraform code
 jobs:
   terraform:
     name: "Provision Azure Infrastructure"
@@ -19,7 +18,7 @@ jobs:
 
     defaults:
       run:
-        working-directory: infra  # path to your Terraform folder (change if needed)
+        working-directory: terraform  # path to your Terraform folder (change if needed)
 
     steps:
       - name: Checkout Repository
