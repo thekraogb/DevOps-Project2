@@ -65,5 +65,5 @@ jobs:
           registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
           resourceGroup: rg-group2-test-t
           containerAppName: cont-test
-          appSourcePath: ${{ github.workspace }}
+          # appSourcePath: ${{ github.workspace }}
 
