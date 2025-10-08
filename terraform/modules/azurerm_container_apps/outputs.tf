@@ -3,6 +3,15 @@ output "environment_id" {
   value       = azurerm_container_app_environment.env.id
 }
 
+output "environment_ip" {
+  description = "Container App Environment IP"
+  value       = azurerm_container_app_environment.env.static_ip_address
+}
+
+output "env_default_domain" {
+  value = azurerm_container_app_environment.env.default_domain
+}
+
 output "frontend_fqdn" {
   description = "Frontend container app FQDN"
   value       = azurerm_container_app.frontend.latest_revision_fqdn

@@ -21,6 +21,17 @@ module "subnets" {
   address_prefixes    = each.value.address_space
 }
 
+module "app_gateway" {
+  source              = "./modules/azurerm_gateway"
+  name                = "burger-app-agw"
+  resource_group_name = module.resource_group.resource_group
+  location            = local.location
+  tags                = local.tags
+  subnet_id           = module.subnets["agw_subnet"].id
+  frontend_fqdn       = module.container_app.frontend_fqdn
+  backend_fqdn        = module.container_app.backend_fqdn
+}
+
 module "sql" {
   source              = "./modules/azurerm_sql"
   resource_group_name = module.resource_group.resource_group
@@ -51,4 +62,11 @@ module "container_app" {
     DB_PASSWORD = module.sql.db_password
     DB_DRIVER   = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
   }
+}
+
+module "private_dns_zone" {
+  source                    = "./modules/azurerm_dns_zone"
+  resource_group_name       = module.resource_group.resource_group
+  virtual_network_id        = module.vnet.virtual_network_id
+  container_env_ip          = module.container_app.environment_ip
 }

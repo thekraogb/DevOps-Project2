@@ -30,4 +30,5 @@ locals {
 
   frontend_image = "khalidharbi/burger-frontend2:latest"
   backend_image  = "khalidharbi/burger-backend2:latest"
+  
 }
