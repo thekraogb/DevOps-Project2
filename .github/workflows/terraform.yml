@@ -2,6 +2,11 @@ name: Terraform CI/CD
 
 on:
   workflow_dispatch:
+    inputs:
+      branch:
+        description: "Branch to run"
+        required: true
+        default: "tf-workflow"
 
 jobs:
   terraform:
@@ -21,6 +26,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
+        with:
+          ref: ${{ github.event.inputs.branch }}
 
       - name: Set up Terraform
         uses: hashicorp/setup-terraform@v2
