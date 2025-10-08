@@ -59,7 +59,7 @@ jobs:
       - name: Deploy to Azure Container Apps
         uses: azure/container-apps-deploy-action@v2
         with:
-          imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
+          imageToDeploy: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
           registryUrl: docker.io
           registryUsername: ${{ secrets.DOCKERHUB_USERNAME }}
           registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
