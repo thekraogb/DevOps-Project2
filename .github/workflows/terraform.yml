@@ -1,5 +1,5 @@
 name: Terraform CI/CD
-# after Set ARM env for Terraform
+# after fix backend storage account
 on:
   push:
     branches:
