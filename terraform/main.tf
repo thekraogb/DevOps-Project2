@@ -72,6 +72,7 @@ module "container_app" {
     DB_PASSWORD = module.sql.db_password
     DB_DRIVER   = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
   }
+  api_base_url = module.public_ip.ip
 }
 
 module "private_dns_zone" {

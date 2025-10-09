@@ -58,15 +58,10 @@ resource "azurerm_container_app" "frontend" {
       cpu    = 0.5
       memory = "1Gi"
 
-      dynamic "env" {
-        for_each = merge(var.frontend_env_vars, {
-          VITE_API_BASE_URL = "https://${azurerm_container_app.backend.latest_revision_fqdn}"
-        })
-        content {
-          name  = env.key
-          value = env.value
+    env {
+      name = "VITE_API_BASE_URL"
+      value = var.api_base_url
         }
-      }
     }
   }
 
