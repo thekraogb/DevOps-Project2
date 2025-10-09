@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 env:
-  FE_IMAGE: "khalidharbi/project2-fe"
+  FE_IMAGE: "khalidharbi/burger-frontend2"
 
 jobs:
   build_frontend:
