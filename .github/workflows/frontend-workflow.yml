@@ -21,6 +21,10 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name:  Setup Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+        
       - name:  Set Backend URL
         id: backend_url
         run: |
