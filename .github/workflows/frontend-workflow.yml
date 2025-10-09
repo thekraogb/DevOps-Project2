@@ -37,9 +37,9 @@ jobs:
           BACKEND_URL="http://20.233.5.194/"
           echo "backend_url=$BACKEND_URL" >> $GITHUB_OUTPUT
 
-      - name:  Build & Push Frontend (Vite)
+      - name: Build & Push Frontend (Vite)
         run: |
-          docker build --platform linux/amd64 \
+          docker buildx build --platform linux/amd64 \
             --build-arg VITE_API_BASE_URL=${{ steps.backend_url.outputs.backend_url }} \
             -t ${{ env.FE_IMAGE }}:${{ steps.version.outputs.frontend }} \
             -t ${{ env.FE_IMAGE }}:latest \
