@@ -1,6 +1,8 @@
 # 🍔 Burger App 🍔
 
-**Team Members:** Norah Alshahrani, Ferhad Baaqieel, Thekra Alzahrani, Alabdali, Ahmed Basuwaiteen
+**Team Members:** Norah Alshahrani, Ferhad Baaqieel, kalid Alabdali, Thekra Alzahrani, Ahmed Basuwaiteen
+
+
 **Supervisor:** Saurabh Dhingra
 
 ---
