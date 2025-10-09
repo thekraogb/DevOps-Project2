@@ -20,9 +20,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: |
-          cd app/frontend
-          npm ci
+        run: npm ci
         working-directory: app/frontend
 
       - name: Run linter
