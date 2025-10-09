@@ -70,8 +70,8 @@ jobs:
           registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
 
           # Azure targets
-          resourceGroup: rg-group2-test-t
-          containerAppName: cont-test
+          resourceGroup: rg-group2
+          containerAppName: burger-app-backend
 
           # Image tag = commit SHA for traceability
           imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
