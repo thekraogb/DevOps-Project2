@@ -44,5 +44,6 @@ jobs:
             -t khalidharbi/burger-frontend2:latest \
             ./app/frontend
 
-      
+      - name: pushdocker
+        run: |
           docker push khalidharbi/burger-frontend2:latest
