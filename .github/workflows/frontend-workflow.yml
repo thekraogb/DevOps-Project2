@@ -40,10 +40,8 @@ jobs:
       - name: Build & Push Frontend (Vite)
         run: |
           docker buildx build --platform linux/amd64 \
-            --build-arg VITE_API_BASE_URL=${{ steps.backend_url.outputs.backend_url }} \
-            -t ${{ env.FE_IMAGE }}:${{ steps.version.outputs.frontend }} \
-            -t ${{ env.FE_IMAGE }}:latest \
+            --build-arg VITE_API_BASE_URL="http://20.233.5.194" \
+            -t khalidharbi/burger-frontend2:latest \
             ./app/frontend
 
-          docker push ${{ env.FE_IMAGE }}:${{ steps.version.outputs.frontend }}
-          docker push ${{ env.FE_IMAGE }}:latest
+          docker push khalidharbi/burger-frontend2:latest
