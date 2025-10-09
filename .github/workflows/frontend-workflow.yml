@@ -26,25 +26,19 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name:  Set Backend URL
+        id: backend_url
+        run: |
+          BACKEND_URL="http://20.233.5.194/"
+          echo "backend_url=$BACKEND_URL" >> $GITHUB_OUTPUT
+
       - name: Build & Push Frontend
         run: |
-          BACKEND_URL="http://${{ steps.get_urls.outputs.appgw_url }}"
           docker build --platform linux/amd64 \
-            --build-arg VITE_API_BASE_URL=$BACKEND_URL \
             -t ${{ env.FE_IMAGE }}:${{ steps.version.outputs.frontend }} \
             -t ${{ env.FE_IMAGE }}:latest \
             ./app/frontend
 
           docker push ${{ env.FE_IMAGE }}:${{ steps.version.outputs.frontend }}
           docker push ${{ env.FE_IMAGE }}:latest
-
-      # - name: Save Tag for Infra
-      #   run: |
-      #     gh api \
-      #       --method PATCH \
-      #       -H "Accept: application/vnd.github+json" \
-      #       /repos/${{ github.repository }}/actions/variables/FE_IMAGE_TAG \
-      #       -f value="${{ steps.version.outputs.frontend }}"
-      #   env:
-      #     GH_TOKEN: ${{ secrets.GH_PAT }}
 
