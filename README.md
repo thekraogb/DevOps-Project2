@@ -1,12 +1,37 @@
-# Burger App
+# 🍔 Burger App 🍔
 
 **Team Members:** Norah Alshahrani, Ferhad Baaqieel, Thekra Alzahrani, Alabdali, Ahmed Basuwaiteen
 **Supervisor:** Saurabh Dhingra
 
-## Project Overview
+---
 
-Burger App is a full-stack web application that allows users to build and order custom burgers.
+## 🌟 Overview
 
-## Project Idea
+Burger App is an **innovative full-stack web application** designed to bring the ultimate burger-building experience to users.
+The application offers an **intuitive and visually appealing interface** that allows users to customize their burgers with a variety of ingredients.
 
-The application lets users select ingredients to create a burger, manage their shopping cart, place orders, and track order history. It provides a modern and responsive user interface.
+Users can:
+
+* Add or remove items easily
+* Manage their shopping cart
+* Place orders seamlessly
+* Track their order history
+
+With a focus on **modern web technologies** and **responsive design**, Burger App provides a smooth, engaging, and **user-friendly experience** for burger enthusiasts alike.
+
+---
+
+## 💡 Project Idea
+
+The application lets users select ingredients to create a burger, manage their shopping cart, place orders, and track order history.
+It provides a **modern and responsive user interface**, making the burger-building process **fun, interactive, and straightforward**.
+
+---
+
+## 🎨 Features
+
+* Drag-and-drop burger builder
+* Session-based cart management
+* Real-time order tracking
+* Responsive and mobile-friendly design
+* Clean and modern UI
