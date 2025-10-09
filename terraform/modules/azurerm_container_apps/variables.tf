@@ -39,3 +39,8 @@ variable "backend_env_vars" {
   type        = map(string)
   default     = {}
 }
+
+variable "api_base_url" {
+  description = "The base URL of the backend API"
+  type        = string
+}

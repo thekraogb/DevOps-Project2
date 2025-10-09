@@ -16,6 +16,6 @@ output "backend_fqdn" {
 }
 
 output "public_ip" {
-  value       = module.app_gateway.public_ip
+  value       = module.public_ip.ip
 }
 
