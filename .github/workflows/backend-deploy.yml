@@ -1,10 +1,11 @@
 name: Deploy backend to azure container
 
 on:
-  push:
+  workflow_dispatch:  
+
+  push:             
     paths:
       - 'app/backend/**'
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -59,7 +60,7 @@ jobs:
       - name: Deploy to Azure Container Apps
         uses: azure/container-apps-deploy-action@v2
         with:
-          appSourcePath: ${{ github.workspace }}
+          appSourcePath: app/backend
           # Uncomment if your Dockerfile isn't at repo root
           # dockerfilePath: ./Dockerfile
           # target: <multi-stage-target-name-if-any>
