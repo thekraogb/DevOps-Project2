@@ -25,7 +25,7 @@ module "public_ip" {
   source = "./modules/azurerm_public_ip"
   name = "app-agw"
   resource_group_name = module.resource_group.resource_group
-  location = module.resource_group.location
+  location = local.location
   tags = local.tags
 }
 
