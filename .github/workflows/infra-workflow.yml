@@ -59,13 +59,3 @@ jobs:
           APP_GW_IP=$(terraform output -raw public_ip)
           echo "App Gateway IP: $APP_GW_IP"
 
-        #   # Create or update GitHub Actions variable safely
-        #   gh api \
-        #     --method PUT \
-        #     -H "Accept: application/vnd.github+json" \
-        #     /repos/$REPO/actions/variables/APP_GW_IP \
-        #     -f name="APP_GW_IP" \
-        #     -f value="$APP_GW_IP"
-        # env:
-        #   GH_TOKEN: ${{ secrets.GH_PAT }}
-        #   REPO: ${{ github.repository }}

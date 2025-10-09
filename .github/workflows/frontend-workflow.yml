@@ -16,11 +16,6 @@ jobs:
       - id: version
         run: echo "frontend=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
 
-      - id: get_urls
-        run: |
-          echo "appgw_url=${{ vars.APP_GW_URL }}" >> $GITHUB_OUTPUT
-          echo "backend_tag=${{ vars.BE_IMAGE_TAG }}" >> $GITHUB_OUTPUT
-
       - uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
