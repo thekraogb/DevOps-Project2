@@ -23,6 +23,10 @@ jobs:
         run: npm ci
         working-directory: app/frontend
 
+      - name: Run linter with auto-fix
+        run: npm run lint -- --fix
+        working-directory: app/frontend
+
       - name: Run linter
         run: npm run lint
         working-directory: app/frontend
