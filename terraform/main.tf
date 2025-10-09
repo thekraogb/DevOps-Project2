@@ -21,6 +21,15 @@ module "subnets" {
   address_prefixes    = each.value.address_space
 }
 
+module "public_ip" {
+  source = "./modules/azurerm_public_ip"
+  name = "app-agw"
+  resource_group_name = module.resource_group.resource_group
+  location = module.resource_group.location
+  tags = local.tags
+}
+
+
 module "app_gateway" {
   source              = "./modules/azurerm_gateway"
   name                = "burger-app-agw"
@@ -28,8 +37,9 @@ module "app_gateway" {
   location            = local.location
   tags                = local.tags
   subnet_id           = module.subnets["agw_subnet"].id
+  public_ip_id = module.public_ip.id
   frontend_fqdn       = module.container_app.frontend_fqdn
-  backend_fqdn        = module.container_app.backend_fqdn
+  backend_fqdn        = module.container_app.backend_fqdn  
 }
 
 module "sql" {
