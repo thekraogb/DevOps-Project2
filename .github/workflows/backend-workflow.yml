@@ -23,7 +23,7 @@ jobs:
       - name:  Build & Push Backend
         uses: docker/build-push-action@v6
         with:
-          context: ./backend
+          context: ./app/backend
           push: true
           tags: |
             ${{ env.BE_IMAGE }}:${{ steps.version.outputs.backend }}
