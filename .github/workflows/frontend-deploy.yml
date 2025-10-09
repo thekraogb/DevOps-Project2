@@ -76,7 +76,7 @@ jobs:
 
           # Azure targets
           resourceGroup: rg-group2-test-t
-          containerAppName: cont-test
+          containerAppName: burger-app-frontend
 
           # Image tag = commit SHA for traceability
           imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest
