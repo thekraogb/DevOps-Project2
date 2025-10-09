@@ -40,7 +40,7 @@ jobs:
       - name: Build & Push Frontend (Vite)
         run: |
           docker  build  \
-            -build-arg VITE_API_BASE_URL=http://20.233.5.194 \
+            --build-arg VITE_API_BASE_URL=http://20.233.5.194 \
             -t khalidharbi/burger-frontend2:latest \
             ./app/frontend
 
