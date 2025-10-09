@@ -21,3 +21,12 @@ output "backend_fqdn" {
   description = "Backend container app FQDN"
   value       = azurerm_container_app.backend.latest_revision_fqdn
 }
+output "frontend_id" {
+  description = "Frontend Container App Resource ID"
+  value       = azurerm_container_app.frontend.id
+}
+
+output "backend_id" {
+  description = "Backend Container App Resource ID"
+  value       = azurerm_container_app.backend.id
+}

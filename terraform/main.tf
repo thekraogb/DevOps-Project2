@@ -70,3 +70,21 @@ module "private_dns_zone" {
   virtual_network_id        = module.vnet.virtual_network_id
   container_env_ip          = module.container_app.environment_ip
 }
+
+module "monitoring" {
+  source = "./modules/monitoring"
+
+  resource_group_name = module.resource_group.resource_group
+  location            = local.location
+  tags                = local.tags
+}
+
+
+module "alerts" {
+  source = "./modules/alerts"
+  resource_group_name       = module.resource_group.resource_group
+  app_gateway_resource_id   = module.app_gateway.id
+  container_app_ids         = [module.container_app.frontend_id, module.container_app.backend_id]
+  sql_server_resource_id    = module.sql.sql_server_id
+  action_group_id           = module.alerts.action_group_id
+}

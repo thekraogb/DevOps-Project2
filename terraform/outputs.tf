@@ -15,4 +15,7 @@ output "backend_fqdn" {
   value = module.container_app.backend_fqdn
 }
 
+output "public_ip" {
+  value       = module.app_gateway.public_ip
+}
 

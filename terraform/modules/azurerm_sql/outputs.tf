@@ -22,3 +22,7 @@ output "db_password" {
 output "sql_private_ip" {
   value = azurerm_private_endpoint.sql_private_ep.private_service_connection[0].private_ip_address
 }
+output "sql_server_id" {
+  description = "The Resource ID of the SQL Server"
+  value       = azurerm_mssql_server.main.id
+}

@@ -26,4 +26,6 @@ yarn-error.log*
 **/**/.terraform.lock.hcl
 **/**/*.tfstate
 **/**/target/
+terraform.tfstate.backup
+.terraform.tfstate.lock.info
 

@@ -1,0 +1,47 @@
+name: "Build & Push Backend - Project 2"
+
+on:
+  workflow_dispatch:
+
+env:
+  BE_IMAGE: "${{ secrets.DOCKERHUB_USERNAME }}/project2-be"
+
+jobs:
+  build_backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: version
+        run: echo "backend=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
+
+      - id: get_agw
+        run: echo "appgw_url=${{ vars.APP_GW_URL }}" >> $GITHUB_OUTPUT
+
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build & Push Backend
+        run: |
+          docker build --platform linux/amd64 \
+            --build-arg APP_GATEWAY_URL=${{ steps.get_agw.outputs.appgw_url }} \
+            -t ${{ env.BE_IMAGE }}:${{ steps.version.outputs.backend }} \
+            -t ${{ env.BE_IMAGE }}:latest \
+            ./app/backend
+
+          docker push ${{ env.BE_IMAGE }}:${{ steps.version.outputs.backend }}
+          docker push ${{ env.BE_IMAGE }}:latest
+
+      # - name: Save Tag for Infra
+      #   run: |
+      #     gh api \
+      #       --method PATCH \
+      #       -H "Accept: application/vnd.github+json" \
+      #       /repos/${{ github.repository }}/actions/variables/BE_IMAGE_TAG \
+      #       -f value="${{ steps.version.outputs.backend }}"
+      #   env:
+      #     GH_TOKEN: ${{ secrets.GH_PAT }}
+
