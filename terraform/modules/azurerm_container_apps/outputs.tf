@@ -14,12 +14,12 @@ output "env_default_domain" {
 
 output "frontend_fqdn" {
   description = "Frontend container app FQDN"
-  value       = azurerm_container_app.frontend.latest_revision_fqdn
+  value       = azurerm_container_app.frontend.ingress[0].fqdn
 }
 
 output "backend_fqdn" {
   description = "Backend container app FQDN"
-  value       = azurerm_container_app.backend.latest_revision_fqdn
+  value       = azurerm_container_app.backend.ingress[0].fqdn
 }
 output "frontend_id" {
   description = "Frontend Container App Resource ID"
