@@ -23,10 +23,10 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build Docker image
-        run: docker build --build-arg VITE_API_BASE_URL=http://20.74.220.25/ -t ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest ./app/frontend
+        run: docker build --build-arg VITE_API_BASE_URL=http://20.74.220.25/ -t ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest ./app/frontend
 
       - name: Push Docker image to Docker Hub
-        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest
 
       - name: Azure Login
         uses: azure/login@v2
@@ -41,6 +41,7 @@ jobs:
           registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
 
           resourceGroup: rg-group2
-          containerAppName: burger-app-backend
+          containerAppName: burger-app-frontend
+          containerName: frontend
+          imageToDeploy: ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest
 
-          imageToDeploy: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
