@@ -43,4 +43,4 @@ jobs:
           resourceGroup: rg-group2
           containerAppName: burger-app-backend
 
-          imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
+          imageToBuild: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
