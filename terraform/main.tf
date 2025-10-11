@@ -55,7 +55,6 @@ module "sql" {
 
 module "container_app" {
   source = "./modules/azurerm_container_apps"
-
   name_prefix              = "burger-app"
   resource_group_name      = module.resource_group.resource_group
   location                 = local.location
@@ -80,4 +79,11 @@ module "private_dns_zone" {
   resource_group_name       = module.resource_group.resource_group
   virtual_network_id        = module.vnet.virtual_network_id
   container_env_ip          = module.container_app.environment_ip
+}
+module "monitoring" {
+  source              = "./modules/monitoring"
+  name_prefix         = "monitoring_module"
+  resource_group_name =  module.resource_group.resource_group
+  location            = local.location
+  retention_days      = 30
 }

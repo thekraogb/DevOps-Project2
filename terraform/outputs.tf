@@ -19,3 +19,20 @@ output "public_ip" {
   value       = module.public_ip.ip
 }
 
+output "log_analytics_workspace_id" {
+  value = module.monitoring.log_analytics_workspace_id
+}
+
+output "log_analytics_workspace_customer_id" {
+  value = module.monitoring.log_analytics_workspace_customer_id
+}
+
+output "appinsights_frontend_connection_string" {
+  sensitive = true
+  value     = module.monitoring.appinsights_frontend_connection_string
+}
+
+output "appinsights_backend_connection_string" {
+  sensitive = true
+  value     = module.monitoring.appinsights_backend_connection_string
+}
