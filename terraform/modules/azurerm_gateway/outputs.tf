@@ -3,6 +3,3 @@ output "app_gateway_id" {
   value       = azurerm_application_gateway.agw.id
 }
 
-output "id" {
-  value = azurerm_application_gateway.agw.id
-}

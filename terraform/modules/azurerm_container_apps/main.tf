@@ -3,7 +3,8 @@ resource "azurerm_container_app_environment" "env" {
   location                       = var.location
   resource_group_name            = var.resource_group_name
   infrastructure_subnet_id       = var.infrastructure_subnet_id
-  internal_load_balancer_enabled = true 
+  internal_load_balancer_enabled = true
+  log_analytics_workspace_id     = var.log_analytics_workspace_id
 }
 
 
@@ -62,6 +63,13 @@ resource "azurerm_container_app" "frontend" {
       name = "VITE_API_BASE_URL"
       value = var.api_base_url
         }
+    dynamic "env" {
+      for_each = var.frontend_env_vars
+      content {
+        name  = env.key
+        value = env.value
+      }
+    }
     }
   }
 

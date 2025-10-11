@@ -44,3 +44,8 @@ variable "api_base_url" {
   description = "The base URL of the backend API"
   type        = string
 }
+
+variable "log_analytics_workspace_id" {
+  description = "LAW ID for Container Apps Environment diagnostics"
+  type        = string
+}

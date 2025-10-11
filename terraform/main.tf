@@ -59,11 +59,14 @@ module "container_app" {
   resource_group_name      = module.resource_group.resource_group
   location                 = local.location
   infrastructure_subnet_id = module.subnets["containers_subnet"].id
-
+frontend_env_vars = {
+  VITE_APPINSIGHTS_CONNECTION_STRING = module.monitoring.appinsights_frontend_connection_string
+}
   frontend_image = local.frontend_image
   backend_image  = local.backend_image
 
   backend_env_vars = {
+    APPLICATIONINSIGHTS_CONNECTION_STRING = module.monitoring.appinsights_backend_connection_string
     DB_HOST     = module.sql.db_host
     DB_PORT     = local.sql.db_port
     DB_NAME     = module.sql.db_name
@@ -72,7 +75,9 @@ module "container_app" {
     DB_DRIVER   = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
   }
   api_base_url = module.public_ip.ip
+   log_analytics_workspace_id = module.monitoring.log_analytics_workspace_id
 }
+
 
 module "private_dns_zone" {
   source                    = "./modules/azurerm_dns_zone"
@@ -86,4 +91,9 @@ module "monitoring" {
   resource_group_name =  module.resource_group.resource_group
   location            = local.location
   retention_days      = 30
+  app_gateway_id      = module.app_gateway.app_gateway_id
+  alert_email               = "hsbxkdie@gmail.com"
+  sql_database_id           = module.sql.database_id
+  container_app_backend_id  = module.container_app.backend_id
 }
+
