@@ -1,13 +1,11 @@
 name: " Build & Push Frontend (Vite)- Project 2"
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
-env:
-  FE_IMAGE: "khalidharbi/burger-frontend2"
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
   build_frontend:
@@ -18,32 +16,33 @@ jobs:
       - name:  Checkout Code
         uses: actions/checkout@v4
 
-      - name:  Generate Version Tag
-        id: version
-        run: echo "frontend=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
-
-      - name:  DockerHub Login
+      - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
-          username: khalidharbi
-          password: dckr_pat_DdR_jvaPJXJpRvm_VmYY5EnLURQ
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name:  Setup Docker Buildx
-        uses: docker/setup-buildx-action@v3
+      - name: Build Docker image
+        run: docker build --build-arg VITE_API_BASE_URL=http://20.74.220.25/ -t ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest ./app/frontend
 
-      - name:  Set Backend URL
-        id: backend_url
-        run: |
-          BACKEND_URL="http://20.233.5.194/"
-          echo "backend_url=$BACKEND_URL" >> $GITHUB_OUTPUT
+      - name: Push Docker image to Docker Hub
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
 
-      - name: Build & Push Frontend (Vite)
-        run: |
-          docker  build  \
-            --build-arg VITE_API_BASE_URL=http://20.233.5.194 \
-            -t khalidharbi/burger-frontend2:latest \
-            ./app/frontend
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      - name: pushdocker
-        run: |
-          docker push khalidharbi/burger-frontend2:latest
+      - name: Deploy to Azure Container Apps
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          appSourcePath: ${{ github.workspace }}
+
+          registryUrl: docker.io
+          registryUsername: ${{ secrets.DOCKERHUB_USERNAME }}
+          registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
+
+          resourceGroup: rg-group2
+          containerAppName: burger-app-backend
+
+          imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
