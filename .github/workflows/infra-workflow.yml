@@ -2,9 +2,6 @@ name: Terraform Infrastructure - Unified Workflow
 
 on:
   workflow_dispatch:        # Manual trigger
-  push:
-    paths:
-      - 'terraform/**'      # Automatically runs when Terraform files change
 
 jobs:
   terraform_infra:
