@@ -19,7 +19,7 @@ WORKDIR /app
 # Copy jar from build stage (handles any version automatically)
 COPY --from=build /app/target/*.jar app.jar
 
-EXPOSE 8080
+EXPOSE 80
 
 CMD ["java", "-jar", "app.jar"]
 
