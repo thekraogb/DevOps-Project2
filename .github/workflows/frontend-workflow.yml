@@ -34,7 +34,7 @@ jobs:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
       - name: Deploy to Azure Container Apps
-        uses: azure/container-apps-deploy-action@v2
+        uses: azure/container-apps-deploy-action@v3
         with:
           registryUrl: docker.io
           registryUsername: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -43,4 +43,4 @@ jobs:
           resourceGroup: rg-group2
           containerAppName: burger-app-backend
 
-          imageToBuild: docker.io/${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
+          imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
