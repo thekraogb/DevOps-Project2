@@ -7,8 +7,8 @@
 - [Project Structure](#Project-Structure)
 - [Infrastructure Overview](#Infrastructure-Overview)
 - [Deployment Workflow](#deployment-workflow)
-- [Deployment Workflow](#deployment-workflow)
-- [Validation & Testing](#Validation-&-Testing)
+- [Validation & Testing](#Team-Members)
+- [Team Members](#Team-Members)
 
 ## Overview
 
@@ -99,12 +99,10 @@ The deployment of the Burger App is fully automated using **three GitHub Actions
 
    - Trigger the `backend-workflow.yml` workflow.
    - This workflow deploys the Spring Boot backend to the Azure environment provisioned in the first step.
-   - It ensures the backend service is running and accessible via the provided URLs or connection strings from Terraform outputs.
 
 3. **Frontend Deployment**
    - Trigger the `frontend-workflow.yml` workflow.
    - This workflow deploys the React + TypeScript frontend.
-   - The frontend is configured to communicate with the backend using the endpoints provided in the Terraform outputs.
 
 **Note:**
 
