@@ -59,6 +59,7 @@ module "container_app" {
   resource_group_name      = module.resource_group.resource_group
   location                 = local.location
   infrastructure_subnet_id = module.subnets["containers_subnet"].id
+  log_analytics_workspace_id = module.monitoring.log_analytics_workspace_id
 frontend_env_vars = {
   VITE_APPINSIGHTS_CONNECTION_STRING = module.monitoring.appinsights_frontend_connection_string
 }
