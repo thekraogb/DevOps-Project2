@@ -26,3 +26,7 @@ output "sql_server_id" {
   description = "The Resource ID of the SQL Server"
   value       = azurerm_mssql_server.main.id
 }
+output "database_id" {
+  description = "Resource ID of the SQL database"
+  value       = azurerm_mssql_database.db.id
+}
