@@ -76,7 +76,6 @@ frontend_env_vars = {
     DB_DRIVER   = "com.microsoft.sqlserver.jdbc.SQLServerDriver"
   }
   api_base_url = module.public_ip.ip
-   log_analytics_workspace_id = module.monitoring.log_analytics_workspace_id
 }
 
 
