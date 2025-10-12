@@ -27,20 +27,7 @@ resource "azurerm_application_insights" "ai_backend" {
   application_type = "web"
 }
 
-resource "azurerm_monitor_diagnostic_setting" "diag_appgw" {
-  name                       = "diag-appgw"
-  target_resource_id         = var.app_gateway_id
-  log_analytics_workspace_id = azurerm_log_analytics_workspace.la.id
 
-  enabled_log { category = "ApplicationGatewayAccessLog" }
-  enabled_log { category = "ApplicationGatewayPerformanceLog" }
-  enabled_log { category = "ApplicationGatewayFirewallLog" }
-
-  metric {
-    category = "AllMetrics"
-    enabled  = true
-  }
-}
 resource "azurerm_monitor_action_group" "ops" {
   name                = "ag-ops"
   resource_group_name = var.resource_group_name

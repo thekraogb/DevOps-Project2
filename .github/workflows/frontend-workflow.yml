@@ -23,7 +23,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Build Docker image
-        run: docker build --build-arg VITE_API_BASE_URL=http://20.74.229.43/ -t ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest ./app/frontend
+        run: docker build --build-arg VITE_API_BASE_URL=http://74.243.240.153/ -t ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest ./app/frontend
 
       - name: Push Docker image to Docker Hub
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest
