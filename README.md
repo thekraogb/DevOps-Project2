@@ -77,7 +77,7 @@ The deployment architecture includes:
 - **Azure Virtual Network and Subnets** for secure networking
 - **Azure Monitor / Log Analytics** for tracking system performance and logs
 
-![System Architecture](./Docs/architecture-diagram.jpeg)
+![System Architecture](./Docs/diagrams/architecture-diagram.jpeg)
 
 ## Deployment Workflow
 
