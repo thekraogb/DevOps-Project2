@@ -7,7 +7,8 @@
 - [Project Structure](#Project-Structure)
 - [Infrastructure Overview](#Infrastructure-Overview)
 - [Deployment Workflow](#deployment-workflow)
-- [Team Members](#Team-Members)
+- [Deployment Workflow](#deployment-workflow)
+- [Validation & Testing](#Validation-&-Testing)
 
 ## Overview
 
