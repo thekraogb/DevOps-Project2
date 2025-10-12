@@ -20,12 +20,6 @@ This project involves designing, implementing, and deploying the Burger Builder 
 **Backend:** Java, Spring Boot, Maven  
 **Infrastructure & Deployment:** Microsoft Azure, Terraform (IaC), GitHub Actions (CI/CD)
 
-## Infrastructure & Deployment
-
-- Microsoft Azure
-- Terraform (IaC)
-- GitHub Actions (CI/CD)
-
 ## Project Structure
 
 ```
