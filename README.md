@@ -72,7 +72,7 @@ This project involves designing, implementing, and deploying the Burger Builder 
 The deployment architecture includes:
 
 - **Container App Service** for hosting the frontend and backend applications
-- **Azure Database (MySQL)** for backend data storage
+- **Azure SQL Database ** for backend data storage
 - **Azure Resource Group** for logical grouping of all resources
 - **Azure Virtual Network and Subnets** for secure networking
 - **Azure Monitor / Log Analytics** for tracking system performance and logs
