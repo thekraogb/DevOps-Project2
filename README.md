@@ -24,44 +24,68 @@ This project involves designing, implementing, and deploying the Burger Builder 
 
 ```
 ├── .github/
-│ └── workflows/
-│ ├── backend-workflow.yml # CI/CD pipeline for backend deployment
-│ ├── frontend-workflow.yml # CI/CD pipeline for frontend deployment
-│ └── infra-workflow.yml # Infrastructure provisioning workflow using Terraform
+│   └── workflows/
+│       ├── backend-workflow.yml         # CI/CD pipeline for backend deployment
+│       ├── frontend-workflow.yml        # CI/CD pipeline for frontend deployment
+│       └── infra&ansible-workflow.yml   # Combined VM + SonarQube infra & Ansible pipeline
 │
 ├── Docs/
-│ ├── architecture-diagram.jpeg # System architecture diagram
-│ └── (Additional screenshots, visuals, or documentation files)
+│   ├── architecture-diagram.jpeg       # System architecture diagram
+│   └── (Additional screenshots, visuals, or documentation files)
 │
 ├── app/
-│ ├── frontend/ # React + TypeScript frontend
-│ ├── backend/ # Spring Boot backend
-│ ├── environment.env # Environment configuration file
-│ ├── environment.env.example # Example environment template
-│ └── README.md # App-specific documentation
+│   ├── frontend/                        # React + TypeScript frontend
+│   ├── backend/                         # Spring Boot backend
+│   ├── environment.env                  # Environment configuration file
+│   ├── environment.env.example          # Example environment template
+│   └── README.md                        # App-specific documentation
 │
 ├── terraform/
-│ ├── modules/
-│ │ ├── azurerm_container_apps/
-│ │ │ ├── main.tf
-│ │ │ ├── outputs.tf
-│ │ │ └── variables.tf
-│ │ ├── azurerm_dns_zone/
-│ │ ├── azurerm_gateway/
-│ │ ├── azurerm_public_ip/
-│ │ ├── azurerm_resource_group/
-│ │ ├── azurerm_sql/
-│ │ ├── azurerm_subnets/
-│ │ ├── azurerm_vnet/
-│ │ └── monitoring/
-│ │ ├── main.tf
-│ │ ├── outputs.tf
-│ │ └── variables.tf
-│ │
-│ ├── locals.tf # Local variables for Terraform configurations
-│ ├── main.tf # Root module defining core infrastructure resources
-│ ├── outputs.tf # Terraform output values
-│ └── provider.tf # Provider configuration (Azure setup)
+│   ├── modules/
+│   │   ├── azurerm_container_apps/
+│   │   │   ├── main.tf
+│   │   │   ├── outputs.tf
+│   │   │   └── variables.tf
+│   │   ├── azurerm_dns_zone/
+│   │   ├── azurerm_gateway/
+│   │   ├── azurerm_public_ip/
+│   │   ├── azurerm_resource_group/
+│   │   ├── azurerm_sql/
+│   │   ├── azurerm_subnets/
+│   │   ├── azurerm_vnet/
+│   │   └── monitoring/
+│   │       ├── main.tf
+│   │       ├── outputs.tf
+│   │       └── variables.tf
+│   │
+│   ├── locals.tf                         # Local variables for Terraform configurations
+│   ├── main.tf                            # Root module defining core infrastructure resources
+│   ├── outputs.tf                         # Terraform output values
+│   └── provider.tf                        # Provider configuration (Azure setup)
+│
+├── terraform_sq/
+│   ├── modules/
+│   │   └── azurerm_vm/
+│   │       ├── main.tf
+│   │       ├── outputs.tf
+│   │       └── variables.tf
+│   │       
+│   ├── main.tf
+│   ├── outputs.tf
+│   ├── provider.tf
+│   └── locals.tf
+│
+├── config/
+│   └── ansible/
+│       ├── inventory.ini
+│       ├── playbook.yml
+│       └── roles/
+│           └── sonarqube/
+│               ├── tasks/
+│               │   ├── docker.yml
+│               │   └── main.yml
+│               └── files/
+│                   └── docker-compose.yml
 │
 ├── .gitignore
 └── README.md
@@ -81,26 +105,34 @@ The deployment architecture includes:
 
 ## Deployment Workflow
 
-The deployment of the Burger App is fully automated using **three GitHub Actions workflows**. All workflows are triggered **manually** and must be run in the following order:
+The deployment of the Burger App is fully automated using **four GitHub Actions workflows**. All workflows are triggered **manually** and must be run in the following order:
 
 1. **Infrastructure Provisioning**
 
    - Trigger the `infra-workflow.yml` workflow.
    - This workflow provisions all necessary Azure resources using Terraform.
    - Wait until all resources are successfully created before proceeding.
+   
+2. **VM + SonarQube Provisioning and Configuration**  
 
-2. **Backend Deployment**
+   - Trigger the `infra&ansible-workflow.yml` workflow.  
+   - This workflow provisions the VM for SonarQube using Terraform.  
+   - Retrieves the VM’s public IP address.  
+   - Runs the Ansible playbook to install and configure SonarQube on the VM.  
+   - After it finishes, the SonarQube server will be accessible via the VM’s public IP.
+
+3. **Backend Deployment**
 
    - Trigger the `backend-workflow.yml` workflow.
    - This workflow deploys the Spring Boot backend to the Azure environment provisioned in the first step.
 
-3. **Frontend Deployment**
+4. **Frontend Deployment**
    - Trigger the `frontend-workflow.yml` workflow.
    - This workflow deploys the React + TypeScript frontend.
 
 **Note:**
 
-- The workflows must be run in the above order: **Infra → Backend → Frontend**.
+- The workflows must be run in the above order: **Infra → → VM/SonarQube (Infra + Ansible) → Backend → Frontend**.
 - All workflows are **manual triggers** in GitHub Actions, so you need to start each one from the Actions tab.
 - After the final workflow completes, the application will be fully deployed and accessible through the provisioned frontend URL.
 

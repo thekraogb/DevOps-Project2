@@ -1,0 +1,19 @@
+---
+- name: Create SonarQube working directory
+  file:
+    path: /opt/sonarqube
+    state: directory
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+
+- name: Copy Docker Compose file
+  copy:
+    src: docker-compose.yml
+    dest: /opt/sonarqube/docker-compose.yml
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+
+- name: Launch SonarQube container
+  command: docker-compose up -d
+  args:
+    chdir: /opt/sonarqube

@@ -1,29 +1,58 @@
-name: " Build & Push Frontend (Vite)- Project 2"
+name: Frontend ci/cd
 
 on:
   workflow_dispatch:
-
-permissions:
-  contents: read
-  id-token: write
+  push:
+    paths:
+      - 'app/frontend/**'
 
 jobs:
-  build_frontend:
-    name: Build & Push Frontend
+  build-test-lint-and-dockerize:
     runs-on: ubuntu-latest
 
     steps:
-      - name:  Checkout Code
+      - name: Checkout repo
         uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: app/frontend
+
+      - name: Run tests
+        run: npm run test -- --coverage
+        working-directory: app/frontend
+
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v6.0.0
+        env:
+          SONAR_HOST_URL: ${{ secrets.SQ_URL }}
+          SONAR_TOKEN: ${{ secrets.SQ_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=${{ secrets.SQ_KEY }} 
+            -Dsonar.sources=app/frontend
+            -Dsonar.host.url=${{ secrets.SQ_URL }} 
+            -Dsonar.token=${{ secrets.SQ_TOKEN }}
+            -Dsonar.exclusions=**/node_modules/**
 
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
+          password: ${{ secrets.DOCKERHUB_TOKEN_F }}
+          
       - name: Build Docker image
-        run: docker build --build-arg VITE_API_BASE_URL=http://40.120.108.215/ -t ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest ./app/frontend
+        run: |
+          docker build \
+            --build-arg VITE_API_BASE_URL=${{ secrets.API_URL }} \
+            --build-arg API_BASE_URL=${{ secrets.API_URL }} \
+            -t ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest .  
+        working-directory: app/frontend
 
       - name: Push Docker image to Docker Hub
         run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest
@@ -33,15 +62,19 @@ jobs:
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS }}
 
-      - name: Deploy to Azure Container Apps
+      - name: Deploy to ACA
         uses: azure/container-apps-deploy-action@v2
         with:
+          appSourcePath: app/frontend
+
           registryUrl: docker.io
           registryUsername: ${{ secrets.DOCKERHUB_USERNAME }}
-          registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
+          registryPassword: ${{ secrets.DOCKERHUB_TOKEN_F }}
 
-          resourceGroup: rg-group2
+          # Azure targets
+          resourceGroup: project-test-t
           containerAppName: burger-app-frontend
-          containerName: frontend
-          imageToDeploy: ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest
+
+          # Image tag = commit SHA for traceability
+          imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/frontend-app:latest
 

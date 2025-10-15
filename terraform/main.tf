@@ -19,6 +19,8 @@ module "subnets" {
   resource_group_name = module.resource_group.resource_group
   vnet_name           = module.vnet.virtual_network
   address_prefixes    = each.value.address_space
+  location            = local.location
+  nsg_rules           = lookup(each.value, "nsg_rules", [])
 }
 
 module "public_ip" {
@@ -29,7 +31,6 @@ module "public_ip" {
   tags = local.tags
 }
 
-
 module "app_gateway" {
   source              = "./modules/azurerm_gateway"
   name                = "burger-app-agw"
@@ -37,7 +38,7 @@ module "app_gateway" {
   location            = local.location
   tags                = local.tags
   subnet_id           = module.subnets["agw_subnet"].id
-  public_ip_id = module.public_ip.id
+  public_ip_id        = module.public_ip.id
   frontend_fqdn       = module.container_app.frontend_fqdn
   backend_fqdn        = module.container_app.backend_fqdn  
 }
@@ -78,7 +79,6 @@ frontend_env_vars = {
   api_base_url = module.public_ip.ip
 }
 
-
 module "private_dns_zone" {
   source                    = "./modules/azurerm_dns_zone"
   resource_group_name       = module.resource_group.resource_group
@@ -96,4 +96,5 @@ module "monitoring" {
   sql_database_id           = module.sql.database_id
   container_app_backend_id  = module.container_app.backend_id
 }
+
 

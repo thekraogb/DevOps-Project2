@@ -1,4 +1,4 @@
-name: Deploy backend to azure container
+name: Backend ci/cd
 
 on:
   workflow_dispatch:  
@@ -39,6 +39,20 @@ jobs:
         run: mvn test
         working-directory: app/backend
 
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@v6.0.0
+        env:
+          SONAR_HOST_URL: ${{ secrets.SQ_URL }}
+          SONAR_TOKEN: ${{ secrets.SQ_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=${{ secrets.SQ_KEY }} 
+            -Dsonar.sources=app/backend
+            -Dsonar.host.url=${{ secrets.SQ_URL }}
+            -Dsonar.token=${{ secrets.SQ_TOKEN }}
+            -Dsonar.java.binaries=app/backend/target
+
+
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
@@ -61,19 +75,17 @@ jobs:
         uses: azure/container-apps-deploy-action@v2
         with:
           appSourcePath: app/backend
-          # Uncomment if your Dockerfile isn't at repo root
-          # dockerfilePath: ./Dockerfile
-          # target: <multi-stage-target-name-if-any>
 
           registryUrl: docker.io
           registryUsername: ${{ secrets.DOCKERHUB_USERNAME }}
           registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
 
           # Azure targets
-          resourceGroup: rg-group2
+          resourceGroup: project-test-t
           containerAppName: burger-app-backend
 
-          # Image tag = commit SHA for traceability
           imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
+
+          
 
           

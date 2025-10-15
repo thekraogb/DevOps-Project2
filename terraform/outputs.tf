@@ -2,10 +2,17 @@ output "resource_group_name" {
   value = module.resource_group.resource_group
 }
 
+output "location" {
+  value = module.resource_group.location
+}
+
 output "vnet_name" {
   value = module.vnet.virtual_network
 }
 
+output "vm_subnet_id" {
+  value = module.subnets["vm_subnet"].id
+}
 
 output "frontend_fqdn" {
   value = module.container_app.frontend_fqdn

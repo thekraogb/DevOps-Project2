@@ -1,0 +1,5 @@
+- name: Setup SonarQube on VM  
+  hosts: sq  
+  become: true  
+  roles:  
+    - sonarqube

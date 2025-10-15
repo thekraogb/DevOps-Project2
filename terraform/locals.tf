@@ -19,6 +19,33 @@ locals {
     agw_subnet = {
       address_space = ["10.0.4.0/24"]
     }
+    vm_subnet = {
+      address_space = ["10.0.1.0/24"]
+      nsg_rules = [
+        {
+          name                       = "AllowPort9000"
+          priority                   = 110
+          direction                  = "Inbound"
+          access                     = "Allow"
+          protocol                   = "Tcp"
+          source_port_range          = "*"
+          destination_port_range     = "9000"
+          source_address_prefix      = "*"
+          destination_address_prefix = "*"
+        },
+        {
+          name                       = "AllowAllInbound"
+          priority                   = 100
+          direction                  = "Inbound"
+          access                     = "Allow"
+          protocol                   = "*"
+          source_port_range          = "*"
+          destination_port_range     = "*"
+          source_address_prefix      = "*"
+          destination_address_prefix = "*"
+
+      }]
+    }
   }
 
   sql = {

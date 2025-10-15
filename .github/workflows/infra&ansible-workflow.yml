@@ -1,0 +1,82 @@
+name: Provision VM and run ansible
+
+on:
+  workflow_dispatch:
+
+jobs:
+  terraform_vm:
+    name: Provision VM
+    runs-on: ubuntu-latest
+
+    outputs:
+      vm_ip: ${{ steps.get_ip.outputs.vm_ip }}
+
+    env:
+      ARM_CLIENT_ID: "496d8d43-ef6f-4e95-afda-2b92076e934f"
+      ARM_CLIENT_SECRET: ".298Q~Dpx3KQs4nD51T5.4ADbkzpbQYzfpwWrdbJ"
+      ARM_TENANT_ID: "84f58ce9-43c8-4932-b908-591a8a3007d3"
+      ARM_SUBSCRIPTION_ID: "80646857-9142-494b-90c5-32fea6acbc41"
+
+    defaults:
+      run:
+        working-directory: terraform_sq
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Azure Login
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Terraform Init
+        run: terraform init
+        working-directory: terraform_sq
+
+      - name: Terraform Validate
+        run: terraform validate
+        working-directory: terraform_sq
+
+      - name: Terraform Plan
+        run: terraform plan -out=tfplan
+        working-directory: terraform_sq
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve tfplan
+        working-directory: terraform_sq
+
+      - name: Get VM Public IP
+        id: get_ip
+        run: echo "vm_ip=$(terraform output -raw vm_public_ip)" >> $GITHUB_OUTPUT
+        working-directory: terraform_sq
+
+
+  ansible:
+    name: Run Ansible Playbook
+    runs-on: ubuntu-latest
+    needs: terraform_vm
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y sshpass ansible
+
+      - name: Update inventory.ini
+        run: |
+          echo "VM IP: ${{ needs.terraform_vm.outputs.vm_ip }}"
+          sed -i "s|<ip_address>|${{ needs.terraform_vm.outputs.vm_ip }}|g" config/ansible/inventory.ini
+
+      - name: Run ansible playbook
+        run: ansible-playbook -i inventory.ini playbook.yml
+        working-directory: config/ansible
+  
