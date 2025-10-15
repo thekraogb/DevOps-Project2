@@ -81,7 +81,7 @@ jobs:
           registryPassword: ${{ secrets.DOCKERHUB_TOKEN }}
 
           # Azure targets
-          resourceGroup: project-test-t
+          resourceGroup: rg-group2
           containerAppName: burger-app-backend
 
           imageToBuild: ${{ secrets.DOCKERHUB_USERNAME }}/backend-app:latest
