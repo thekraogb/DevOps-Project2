@@ -1,6 +1,6 @@
 locals {
   tags = {
-    bootcamp = "devops-project2"
+    bootcamp = "devops-group2"
   }
   
   vm = {
