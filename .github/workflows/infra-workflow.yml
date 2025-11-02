@@ -1,7 +1,7 @@
 name: Terraform Infrastructure - Unified Workflow
 
 on:
-  workflow_dispatch:        # Manual trigger
+  workflow_dispatch:        
 
 jobs:
   terraform_infra:
@@ -15,7 +15,7 @@ jobs:
       ARM_SUBSCRIPTION_ID: "80646857-9142-494b-90c5-32fea6acbc41"
     defaults:
       run:
-        working-directory: terraform   # Path to your Terraform files
+        working-directory: terraform  
 
     steps:
       # 1. Checkout code
