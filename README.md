@@ -1,4 +1,4 @@
-# Burger Builder App — Azure Deployment Project
+# Azure Three-Tier Application Deployment (End-to-End Automation)
 
 ## Table of Contents
 
@@ -12,7 +12,7 @@
 
 ## Overview
 
-This project involves designing, implementing, and deploying the Burger Builder App's Infrastructure using **Microsoft Azure** and **Terraform**. It features a scalable, automated, and secure deployment pipelines that integrates the app’s frontend, backend, and database within the Azure cloud environment.
+This project involves designing, implementing, and deploying the infrastructure for a three-tier application using **Microsoft Azure** and **Terraform**. It features a scalable, automated, and secure deployment pipelines that integrates the app’s frontend, backend, and database within the Azure cloud environment.
 
 ## Tech Stack
 
@@ -105,7 +105,7 @@ The deployment architecture includes:
 
 ## Deployment Workflow
 
-The deployment of the Burger App is fully automated using **four GitHub Actions workflows**. All workflows are triggered **manually** and must be run in the following order:
+The deployment of the application is fully automated using **four GitHub Actions workflows**. All workflows are triggered **manually** and must be run in the following order:
 
 1. **Infrastructure Provisioning**
 
@@ -138,7 +138,7 @@ The deployment of the Burger App is fully automated using **four GitHub Actions 
 
 ## Validation & Testing
 
-After deployment, you can validate that the Burger App is working correctly by Verifying the applcation gateway URL
+After deployment, you can validate that the application is working correctly by Verifying the applcation gateway URL
 
 - **Application Gateway URL:** `http://<your-app-gateway-url>`
 
